@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>behavior and binding Example</title>
+<style>
+     #clickable {
+        cursor: pointer;
+        color: blue;
+        text-decoration: underline;
+}
+
+    #clickable:hover {
+        color: purple;
+}
+</style>
+</head>
+<body>
+    <p>Just a regular paragraph.</p>
+    <p id="clickable">I'm special click me.</p>
+    <p>Just a regular paragraph.</p>
+<script>
+        document.getElementById('clickable').addEventListener('click', function() {
+        alert('Hello! Kamu klik aku!');
+        this.style.backgroundColor = 'yellow';
+        this.textContent = "Yeay! Kamu berhasil klik aku!";
+        });
+</script>
+</body>
+</html>

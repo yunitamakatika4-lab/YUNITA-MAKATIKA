@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Animations - animation-delay</title>
+<style>
+        @-webkit-keyframes move {
+        from { width: 100px; height: 300px; left: 0; top: 0; }
+        50%  { width: 100px; height: 300px; left: 300px; top: 0; }
+        to   { width: 100px; height: 300px; left: 300px; top: 300px; }
+}
+
+        @keyframes move {
+        from { width: 100px; height: 300px; left: 0; top: 0; }
+        50%  { width: 100px; height: 300px; left: 300px; top: 0; }
+        to   { width: 100px; height: 300px; left: 300px; top: 300px; }
+}
+
+        @-webkit-keyframes resize {
+        from { width: 100px; height: 300px; left: 300px; top: 300px; }
+        50%  { width: 100px; height: 100px; left: 300px; top: 300px; }
+        to   { width: 300px; height: 100px; left: 300px; top: 300px; }
+}
+
+        @keyframes resize {
+        from { width: 100px; height: 300px; left: 300px; top: 300px; }
+        50%  { width: 100px; height: 100px; left: 300px; top: 300px; }
+        to   { width: 300px; height: 100px; left: 300px; top: 300px; }
+}
+        #anim1 {
+        -webkit-animation-name: move, resize;
+        animation-name: move, resize;
+        -webkit-animation-duration: 4s, 4s;
+        animation-duration: 4s, 4s;
+        -webkit-animation-delay: 0s, 4s;
+        animation-delay: 0s, 4s;
+        position: absolute;
+        background-color: purple;
+        color: white;
+}
+</style>
+</head>
+<body>
+    <div id="anim1">Watch me move and change size!</div>
+</body>
+</html>

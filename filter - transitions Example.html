@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>filter - transitions Example</title>
+    <style>
+        div {
+            padding: 30px;
+}
+
+    #rd {
+        position: absolute;
+        top: 50px;
+        left: 10px;
+        height: 250px;
+        width: 175px;
+        filter: progid:DXImageTransform.Microsoft.RandomDissolve(duration=4);
+}
+
+        
+    #rd img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 200px;
+        height: 133px;
+        object-fit: cover;
+        transition: opacity 1s ease;
+}
+
+    #rdimage2 {
+        opacity: 0;
+}
+
+    #rd.is-swapped #rdimage1 {
+        opacity: 0;
+}
+
+    #rd.is-swapped #rdimage2 {
+        opacity: 1;
+}  
+</style>
+</head>
+<body>
+    <h2>Random Dissolve</h2>
+    <div id="rd">
+        <img src="tucker.jpg" id="rdimage1" width="200" height="133" alt="Foto pantai">
+        <img src="angus.jpg" id="rdimage2" width="200" height="133" alt="Foto gunung">
+    </div>
+<script>
+        window.onload = function () {
+            try {
+                document.getElementById("rd").filters[0].Apply();
+                document.getElementById("rdimage1").style.visibility = "hidden";
+                document.getElementById("rdimage2").style.visibility = "visible";
+                document.getElementById("rd").filters[0].play();
+            } catch (e) {
+            
+            }
+            setTimeout(() => {
+                document.getElementById("rd").classList.add("is-swapped");
+            }, 1000);
+        };
+</script>
+</body>
+</html>

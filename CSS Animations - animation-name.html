@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Animations - animation-name</title>
+<style>
+        @-webkit-keyframes move {
+        from { top: 0; left: 0; opacity: 1; }
+        50%  { top: 0; left: 500px; opacity: .5; }
+        to   { top: 500px; left: 500px; opacity: .1; }
+}
+
+        @keyframes move {
+        from { top: 0; left: 0; opacity: 1; }
+        50%  { top: 0; left: 500px; opacity: .5; }
+        to   { top: 500px; left: 500px; opacity: .1; }
+}
+
+        @-webkit-keyframes resize {
+        from { height: 300px; width: 100px; }
+        50%  { height: 100px; width: 100px; }
+        to   { height: 100px; width: 300px; }
+}
+
+        @keyframes resize {
+        from { height: 300px; width: 100px; }
+        50%  { height: 100px; width: 100px; }
+        to   { height: 100px; width: 300px; }
+}
+
+        @-webkit-keyframes fade {
+        from { opacity: 1; }
+        50%  { opacity: .5; }
+        to   { opacity: .1; }
+}
+
+        @keyframes fade {
+        from { opacity: 1; }
+        50%  { opacity: .5; }
+        to   { opacity: .1; }
+}
+        #anim1 {
+        -webkit-animation-name: move, resize, fade;
+        animation-name: move, resize, fade;
+        -webkit-animation-duration: 10s;
+        animation-duration: 10s;
+        position: absolute;
+        background-color: purple;
+        color: white;
+}
+</style>
+</head>
+<body>
+    <div id="anim1">Watch me move and vanish!</div>
+</body>
+</html>
